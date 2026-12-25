@@ -1,0 +1,26 @@
+class Solution:
+    def majorityElement(self, nums: List[int]) -> List[int]:
+        m1, m2, cnt1, cnt2 = None, None, 0, 0
+        res = []
+        for n in nums:
+            if m1 == n:
+                cnt1 += 1
+            elif m2 == n:
+                cnt2 += 1
+            elif cnt1 == 0:
+                m1 = n
+                cnt1 = 1
+            elif cnt2 == 0:
+                m2 = n
+                cnt2 = 1
+            else:
+                cnt1 -= 1
+          
+                cnt2 -= 1
+        if nums.count(m1) > len(nums)//3:
+            res.append(m1)
+        if nums.count(m2) > len(nums)//3:
+            res.append(m2)
+
+        return res
+        
